@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Para Xiomara ❤️</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: "Segoe UI", Arial, sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      background: linear-gradient(135deg, #ffdde8, #ffeef4, #fff7fb);
+      overflow-x: hidden;
+      color: #4b1f33;
+      position: relative;
+    }
+
+    .hearts {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+
+    .heart {
+      position: absolute;
+      bottom: -30px;
+      color: rgba(255, 64, 129, 0.45);
+      animation: subir linear forwards;
+      user-select: none;
+    }
+
+    @keyframes subir {
+      0% {
+        transform: translateY(0) scale(0.8) rotate(0deg);
+        opacity: 0;
+      }
+      10% { opacity: 1; }
+      100% {
+        transform: translateY(-110vh) scale(1.5) rotate(360deg);
+        opacity: 0;
+      }
+    }
+
+    .welcome-screen {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .welcome-card {
+      width: 100%;
+      max-width: 460px;
+      background: rgba(255,255,255,0.75);
+      backdrop-filter: blur(12px);
+      border-radius: 28px;
+      box-shadow: 0 18px 45px rgba(255, 51, 102, 0.18);
+      padding: 34px 24px;
+      text-align: center;
+      border: 1px solid rgba(255,255,255,0.6);
+      animation: aparecer 1s ease;
+    }
+
+    @keyframes aparecer {
+      from {
+        opacity: 0;
+        transform: translateY(25px) scale(0.95);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .welcome-card .big-heart {
+      font-size: 70px;
+      animation: pulse 1.6s infinite;
+      margin-bottom: 12px;
+    }
+
+    @keyframes pulse {
+      0%,100% { transform: scale(1); }
+      50% { transform: scale(1.08); }
+    }
+
+    .welcome-card h1 {
+      color: #c2185b;
+      font-size: 2rem;
+      margin-bottom: 10px;
+    }
+
+    .welcome-card p {
+      font-size: 1rem;
+      line-height: 1.7;
+      margin-bottom: 24px;
+      color: #6a2b47;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 999px;
+      padding: 14px 22px;
+      font-size: 1rem;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.25s ease;
+      margin: 6px;
+    }
+
+    .btn-main {
+      background: linear-gradient(135deg, #ff4f8b, #c2185b);
+      color: white;
+      box-shadow: 0 12px 28px rgba(194, 24, 91, 0.28);
+    }
+
+    .btn-secondary {
+      background: white;
+      color: #c2185b;
+      border: 2px solid #f4a3bf;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px) scale(1.03);
+    }
+
+    .main-content {
+      display: none;
+      padding: 26px 14px 40px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 900px;
+      margin: auto;
+    }
+
+    .card {
+      background: rgba(255,255,255,0.83);
+      backdrop-filter: blur(10px);
+      border-radius: 28px;
+      box-shadow: 0 18px 45px rgba(255, 51, 102, 0.16);
+      padding: 28px 20px;
+      margin-bottom: 20px;
+      border: 1px solid rgba(255,255,255,0.7);
+      animation: aparecer 0.9s ease;
+    }
+
+    .hero {
+      text-align: center;
+    }
+
+    .photo-frame {
+      width: 180px;
+      height: 180px;
+      border-radius: 50%;
+      margin: 0 auto 16px;
+      padding: 6px;
+      background: linear-gradient(135deg, #ff6f9c, #ffd5e4, #c2185b);
+      box-shadow: 0 12px 30px rgba(194, 24, 91, 0.25);
+      animation: glow 2s infinite ease-in-out;
+    }
+
+    @keyframes glow {
+      0%,100% { transform: scale(1); }
+      50% { transform: scale(1.03); }
+    }
+
+    .photo-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 50%;
+      border: 4px solid white;
+      display: block;
+    }
+
+    .hero h2 {
+      color: #c2185b;
+      font-size: 2rem;
+      margin-bottom: 8px;
+    }
+
+    .hero .subtitle {
+      font-size: 1.1rem;
+      color: #7a3552;
+      margin-bottom: 8px;
+      font-weight: 600;
+    }
+
+    .hero .mini {
+      color: #8b4d68;
+      font-size: 0.95rem;
+      line-height: 1.6;
+    }
+
+    .letter-title {
+      text-align: center;
+      color: #c2185b;
+      margin-bottom: 18px;
+      font-size: 1.7rem;
+    }
+
+    .letter p {
+      line-height: 1.9;
+      margin-bottom: 14px;
+      font-size: 1.03rem;
+      color: #4b2033;
+      text-align: justify;
+    }
+
+    .highlight {
+      text-align: center;
+      font-weight: 800;
+      color: #c2185b;
+      font-size: 1.15rem;
+      margin: 18px 0;
+    }
+
+    .signature {
+      text-align: right;
+      font-weight: bold;
+      color: #c2185b;
+      margin-top: 24px;
+      font-size: 1.08rem;
+    }
+
+    .actions {
+      text-align: center;
+      margin-top: 8px;
+    }
+
+    .reasons-grid {
+      display: none;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+      margin-top: 20px;
+    }
+
+    .reason-card {
+      background: linear-gradient(180deg, #fff, #fff4f8);
+      border-radius: 20px;
+      padding: 18px;
+      box-shadow: 0 10px 25px rgba(194, 24, 91, 0.12);
+      border: 1px solid #ffd2e1;
+      transition: 0.25s ease;
+    }
+
+    .reason-card:hover {
+      transform: translateY(-4px);
+    }
+
+    .reason-card h3 {
+      color: #c2185b;
+      margin-bottom: 8px;
+      font-size: 1rem;
+    }
+
+    .reason-card p {
+      color: #653247;
+      line-height: 1.7;
+      font-size: 0.95rem;
+    }
+
+    .secret-box {
+      display: none;
+      margin-top: 18px;
+      background: linear-gradient(135deg, #fff0f6, #fff);
+      border-left: 5px solid #ff4f8b;
+      border-radius: 18px;
+      padding: 18px;
+      color: #5a243b;
+      animation: aparecer 0.6s ease;
+    }
+
+    .footer-love {
+      text-align: center;
+      color: #a34568;
+      font-size: 0.95rem;
+      margin-top: 14px;
+    }
+
+    .music-btn {
+      position: fixed;
+      right: 14px;
+      bottom: 14px;
+      z-index: 10;
+      background: linear-gradient(135deg, #ff4f8b, #c2185b);
+      color: white;
+      border: none;
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      font-size: 1.2rem;
+      cursor: pointer;
+      box-shadow: 0 12px 24px rgba(194,24,91,.28);
+    }
+
+    @media (max-width: 600px) {
+      .welcome-card h1,
+      .hero h2 {
+        font-size: 1.6rem;
+      }
+
+      .letter p {
+        font-size: 0.98rem;
+      }
+
+      .photo-frame {
+        width: 150px;
+        height: 150px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="hearts" id="hearts"></div>
+
+  <section class="welcome-screen" id="welcomeScreen">
+    <div class="welcome-card">
+      <div class="big-heart">💖</div>
+      <h1>Para Xiomara</h1>
+      <p>
+        Hice esto especialmente para ti, mi amor, porque mereces algo bonito,
+        especial y hecho con todo mi corazón.
+      </p>
+      <button class="btn btn-main" onclick="abrirCarta()">Abrir sorpresa ✨</button>
+      <button class="btn btn-secondary" onclick="lluviaAmor()">Lluvia de amor 💕</button>
+    </div>
+  </section>
+
+  <main class="main-content" id="mainContent">
+    <div class="container">
+      <section class="card hero">
+        <div class="photo-frame">
+          <img src="foto_xiomara.jpg" alt="Xiomara">
+        </div>
+        <h2>Feliz 15 meses, mi luz de vida ❤️</h2>
+        <div class="subtitle">Para ti, mi amor Xiomara</div>
+        <p class="mini">
+          Un pequeño detalle, hecho con amor, para recordarte lo importante
+          que eres para mí.
+        </p>
+      </section>
+
+      <section class="card letter">
+        <h3 class="letter-title">Mi carta para ti 💌</h3>
+
+        <p><strong>FELIZ 15 MESES MI LUZ DE VIDA.</strong></p>
+
+        <p>
+          Feliz meses mi bebé preciosa. Primero quiero decirte que doy gracias a ti
+          y a Papá Dios por aún permitirme estar a tu lado.
+        </p>
+
+        <p>
+          En este tiempo has hecho que me sienta la persona más feliz del mundo,
+          y haré cualquier cosa para que tú también te sientas siempre así.
+          Quiero cuidar de ti, y que encuentres en mí un apoyo para cualquier
+          momento, sea la circunstancia que sea. Solo quiero que sepas que estoy
+          para ti; tú sabes que por ti lo que sea, my love.
+        </p>
+
+        <p>
+          Porque conocerte más de cerca me ha servido para entenderte en muchos
+          aspectos y poder descubrir la hermosa persona que eres, y el gran corazón
+          que tienes. Además, eres una persona muy maravillosa, mi niña, siempre
+          eres capaz de sacarme una sonrisa, de animarme y de alentarme.
+        </p>
+
+        <p>
+          En serio me sentí mal por lo del lunes, amor, perdóname; pero de verdad
+          muchas gracias por hacer de todo por hacerme feliz y animarme. En serio,
+          me sentí aún más amado. Gracias, gracias por hacerlo. Te amo, te amo, te amo.
+        </p>
+
+        <p>
+          Si pudiese pedir un deseo para que se hiciera realidad, sería poder pasar
+          contigo mucho más tiempo, continuar creciendo unidos, haciéndonos felices,
+          y apoyándonos como lo vamos haciendo hasta ahora.
+        </p>
+
+        <p>
+          Yo me pongo siempre a pensar en cómo cambió mi vida desde que llegaste tú,
+          mi tormento y mi destello. Desde que te conocí has creado en mí la mayor
+          felicidad y me has curado de muchas heridas que tú no creaste. Llegaste a
+          mostrarme lo que es el verdadero amor, lo que es cuidar, proteger, valorar
+          y amar.
+        </p>
+
+        <p>
+          Prometo darte lo mismo y hasta más, porque no mereces menos. Te amo con el alma,
+          porque esa nunca muere, igual que mi amor por ti.
+        </p>
+
+        <p>
+          Amor, hemos vivido tantas anécdotas y experiencias en tan poco tiempo.
+          Hemos tenido una conexión tan fantástica, porque yo en este momento siento
+          que te conozco mucho, pero sé que aún nos falta mucho por conocernos y aprender
+          más el uno del otro.
+        </p>
+
+        <p>
+          Gracias por hacerme sentir seguro y darme esa seguridad. Eres el refugio de mi
+          lado más vulnerable. Quiero cada día poder tenerte conmigo y decirte con la mirada
+          este amor tan inmenso que me invade gracias a ti.
+        </p>
+
+        <div class="highlight">
+          TE AMO CON TODO MI CORAZÓN, MI LUZ DE VIDA 💗
+        </div>
+
+        <div class="signature">
+          Con todo mi amor,<br>
+          José
+        </div>
+
+        <div class="actions">
+          <button class="btn btn-main" onclick="mostrarRazones()">8 razones por las que te amo 🌹</button>
+          <button class="btn btn-secondary" onclick="mostrarSecreto()">Mensaje secreto 🔐</button>
+          <button class="btn btn-secondary" onclick="lluviaAmor()">Más amor 💞</button>
+        </div>
+
+        <div class="secret-box" id="secretBox">
+          Mi niña hermosa, si algún día dudas de cuánto te amo, vuelve a abrir esto.
+          Porque incluso si no encuentro siempre las palabras perfectas, mi corazón
+          sí tiene una certeza: <strong>te elegiría una y mil veces más</strong>. ❤️
+        </div>
+
+        <div class="reasons-grid" id="reasonsGrid">
+          <div class="reason-card">
+            <h3>1. Tu corazón</h3>
+            <p>Porque tienes una forma tan bonita de amar, de cuidar y de hacer sentir bien.</p>
+          </div>
+          <div class="reason-card">
+            <h3>2. Tu manera de estar</h3>
+            <p>Porque contigo siento paz, confianza y ese refugio que no había encontrado antes.</p>
+          </div>
+          <div class="reason-card">
+            <h3>3. Tu sonrisa</h3>
+            <p>Porque me alegra incluso en los días más pesados y me cambia el ánimo por completo.</p>
+          </div>
+          <div class="reason-card">
+            <h3>4. Tu apoyo</h3>
+            <p>Porque siempre has sabido animarme, levantarme y hacerme sentir amado.</p>
+          </div>
+          <div class="reason-card">
+            <h3>5. Nuestra conexión</h3>
+            <p>Porque lo nuestro se siente real, fuerte, bonito y muy especial.</p>
+          </div>
+          <div class="reason-card">
+            <h3>6. Cómo cambiaste mi vida</h3>
+            <p>Porque desde que llegaste todo tomó más color, más sentido y más felicidad.</p>
+          </div>
+          <div class="reason-card">
+            <h3>7. Lo que construimos</h3>
+            <p>Porque cada momento, anécdota y experiencia contigo vale muchísimo para mí.</p>
+          </div>
+          <div class="reason-card">
+            <h3>8. Porque eres tú</h3>
+            <p>Y no necesito otra razón mayor que esa: te amo por ser quien eres.</p>
+          </div>
+        </div>
+
+        <p class="footer-love">
+          Hecho con amor, solo para ti, mi Xiomara 💖
+        </p>
+      </section>
+    </div>
+  </main>
+
+  <audio id="bgMusic" loop>
+    <source src="musica.mp3" type="audio/mpeg">
+  </audio>
+
+  <button class="music-btn" onclick="toggleMusic()">🎵</button>
+
+  <script>
+    const heartsContainer = document.getElementById("hearts");
+    const bgMusic = document.getElementById("bgMusic");
+    let musicPlaying = false;
+
+    function crearCorazon(cantidad = 1) {
+      for (let i = 0; i < cantidad; i++) {
+        const heart = document.createElement("div");
+        heart.className = "heart";
+        heart.innerHTML = ["❤","💖","💕","💗","💘"][Math.floor(Math.random() * 5)];
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.fontSize = (18 + Math.random() * 26) + "px";
+        heart.style.animationDuration = (4 + Math.random() * 5) + "s";
+        heartsContainer.appendChild(heart);
+
+        setTimeout(() => {
+          heart.remove();
+        }, 9000);
+      }
+    }
+
+    setInterval(() => crearCorazon(1), 500);
+
+    function abrirCarta() {
+      document.getElementById("welcomeScreen").style.display = "none";
+      document.getElementById("mainContent").style.display = "block";
+      lluviaAmor();
+      reproducirMusicaAutomaticamente();
+    }
+
+    function lluviaAmor() {
+      crearCorazon(25);
+    }
+
+    function mostrarRazones() {
+      const grid = document.getElementById("reasonsGrid");
+      grid.style.display = grid.style.display === "grid" ? "none" : "grid";
+      if (grid.style.display === "grid") {
+        grid.scrollIntoView({ behavior: "smooth", block: "center" });
+      }
+    }
+
+    function mostrarSecreto() {
+      const box = document.getElementById("secretBox");
+      box.style.display = box.style.display === "block" ? "none" : "block";
+    }
+
+    function toggleMusic() {
+      if (musicPlaying) {
+        bgMusic.pause();
+        musicPlaying = false;
+      } else {
+        bgMusic.play().catch(() => {});
+        musicPlaying = true;
+      }
+    }
+
+    function reproducirMusicaAutomaticamente() {
+      bgMusic.play()
+        .then(() => {
+          musicPlaying = true;
+        })
+        .catch(() => {
+          musicPlaying = false;
+        });
+    }
+  </script>
+</body>
+</html>
+   
